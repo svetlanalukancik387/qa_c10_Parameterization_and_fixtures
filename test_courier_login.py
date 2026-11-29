@@ -1,5 +1,4 @@
 import os
-
 import pytest
 import requests
 from dotenv import load_dotenv
@@ -12,7 +11,7 @@ BASE_URL = os.getenv("BASE_URL")
 class TestCourierLogin:
 
     @pytest.mark.parametrize(
-        "login_type, password_type, expected_status",
+        "login_type, password_type, expected_status", "expected_check",   # 4 параметра
         [
             ("valid", "valid", 200, lambda r: "id" in r.json()),
             ("missing", "valid", 400, lambda r: r.json().get("message") == "Login is required"),
@@ -26,7 +25,7 @@ class TestCourierLogin:
         login_type,
         password_type,
         expected_status,
-        expected_check,
+        expected_check,   # добавлен недостающий параметр
     ):
         if login_type == "valid":
             login = courier["login"]
@@ -58,4 +57,4 @@ class TestCourierLogin:
         
         assert response.status_code == expected_status
         assert expected_check(response)
-        
+
