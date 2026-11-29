@@ -17,14 +17,7 @@ class TestCourierLogin:
             ("invalid", "valid", 404, lambda r: r.json().get("message") == "Courier not found"),
         ],
     )
-    def test_courier_login(
-        self,
-        courier,
-        login_type,
-        password_type,
-        expected_status,
-        expected_check,   # добавлен недостающий параметр
-    ):
+    def test_courier_login(self, courier, login_type, password_type, expected_status, expected_check):
         login = None
         password = None
 
@@ -49,8 +42,8 @@ class TestCourierLogin:
             payload["password"] = password
         
 
-        response = requests.post(
-            f"{BASE_URL}/api/v1/courier/login", json=payload)
+        response = requests.post(f"{BASE_URL}/api/v1/courier/login", json=payload)
+        
 
         
         assert response.status_code == expected_status
