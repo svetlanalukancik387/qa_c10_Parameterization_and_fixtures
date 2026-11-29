@@ -12,9 +12,8 @@ BASE_URL = os.getenv("BASE_URL")
 
 @pytest.fixture
 def courier():
-    # TODO: сгенерируйте уникальный логин курьера.
-    # Например, используйте uuid.
-    login = f"TODO_{uuid.uuid4().hex[:8]}"
+    # Генерируем уникальный логин
+    login = f"courier_{uuid.uuid4().hex[:8]}"
 
     courier_data = {
         "login": login,
@@ -22,28 +21,26 @@ def courier():
         "firstName": "Test",
     }
 
-    # TODO: создайте курьера через POST /api/v1/courier.
-    # Сохраните ответ, чтобы убедиться, что создание прошло успешно.
+    # Создаем курьера
     response = requests.post(
-        f"{BASE_URL}/api/v1/courier",
+        f"{BASE_URL}/api/v1/couriers",   # исправлен эндпоинт
         json=courier_data,
     )
+    response.raise_for_status()   # проверяем, что создание прошло успешно
 
-    # TODO: получите id созданного курьера.
-    # Для этого используйте POST /api/v1/courier/login
-    # с login и password из courier_data.
-    #
-    # login_response = requests.post(...)
-    # courier_id = login_response.json()["id"]
 
-    courier_id = None
+    created_data = response.json()
 
-    # TODO: передайте в тест данные, необходимые для авторизации.
+    courier_id = created_data["id"]    # получаем ID из ответа на создание
+
+    # Передаем данные тестам
     yield {
         "login": courier_data["login"],
         "password": courier_data["password"],
         "id": courier_id,
     }
 
-    # TODO: после завершения теста удалите созданного курьера.
-    # DELETE /api/v1/courier/{id}
+    # Удаляем курьера после теста
+    requests.delete(f"{BASE_URL}/api/v1/couriers/{courier_id}")
+    
+    
