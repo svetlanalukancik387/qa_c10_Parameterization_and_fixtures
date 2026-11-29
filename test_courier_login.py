@@ -4,12 +4,10 @@ import requests
 from dotenv import load_dotenv
 
 load_dotenv()
-
 BASE_URL = os.getenv("BASE_URL")
 
 
 class TestCourierLogin:
-
     @pytest.mark.parametrize(
         "login_type, password_type, expected_status", "expected_check",   # 4 параметра
         [
@@ -27,19 +25,21 @@ class TestCourierLogin:
         expected_status,
         expected_check,   # добавлен недостающий параметр
     ):
+        login = None
+        password = None
+
+
         if login_type == "valid":
             login = courier["login"]
-        elif login_type == "missing":
-            login = None
-        else:
+        elif login_type == "invalid":
             login = "fake_login"
+        
 
         if password_type == "valid":
             password = courier["password"]
-        elif password_type == "missing":
-            password = None
-        else:
+        elif password_type == "invalid":
             password = "fake_pass"
+    
 
         
         payload = {}
@@ -50,9 +50,7 @@ class TestCourierLogin:
         
 
         response = requests.post(
-            f"{BASE_URL}/api/v1/courier/login",
-            json=payload,
-        )
+            f"{BASE_URL}/api/v1/courier/login", json=payload)
 
         
         assert response.status_code == expected_status
