@@ -4,9 +4,7 @@ import requests
 from dotenv import load_dotenv
 
 load_dotenv()
-BASE_URL = os.getenv("BASE_URL", "https://qa-scooter.education-services.ru")
-
-
+BASE_URL = os.getenv("BASE_URL", "[https://api.yandex-samokat.ru] (https://api.yandex-samokat.ru)")
 
 
 
@@ -16,9 +14,9 @@ class TestCourierLogin:
         "login_type, password_type, expected_status, expected_check",
         [
             ("valid", "valid", 200, lambda r: "id" in r.json()),
-            ("missing", "valid", 400, lambda r: r.json().get("message") == "Недостаточно данных для входа"),
-            ("valid", "missing", 400, lambda r: r.json().get("message") == "Недостаточно данных для входа"),
-            ("invalid", "valid", 404, lambda r: r.json().get("message") == "Учетная запись не найдена"),  
+            ("missing", "valid", 400, lambda r: r.json().get("message") == "Login is required"),
+            ("valid", "missing", 400, lambda r: r.json().get("message") == "Password is required"),
+            ("invalid", "valid", 404, lambda r: r.json().get("message") == "Courier not found"),  
         ],
     )
     def test_courier_login(self, courier, login_type, password_type, expected_status, expected_check):
