@@ -9,8 +9,6 @@ BASE_URL = os.getenv("BASE_URL", "[https://api.yandex-samokat.ru] (https://api.y
 
 
 
-
-
 @pytest.fixture
 def courier():
     login = f"courier_{uuid.uuid4().hex[:8]}"
