@@ -39,5 +39,5 @@ def courier():
     if login_response.status_code == 200:
         courier_id = login_response.json()["id"]
         requests.delete(f"{BASE_URL}/api/v1/courier/{courier_id}")
-        
+
 

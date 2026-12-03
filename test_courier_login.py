@@ -49,4 +49,3 @@ def test_courier_can_login(courier):
     body = response.json()
     assert "id" in body
     assert isinstance(body["id"], int)
-
